@@ -1,0 +1,25 @@
+import { type ReactNode } from 'react'
+import { CircleAlert, LoaderCircle, Shirt, X } from 'lucide-react'
+import type { Page } from '../services/api'
+export const rows=<T,>(v:T[]|Page<T>):T[]=>Array.isArray(v)?v:v.results||[]
+export const money=(n:string|number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(n||0))
+export const date=(v:string)=>new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(v))
+export const slug=(v:string)=>v.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')
+export function Heading({eyebrow,title,description,action}:{eyebrow:string;title:string;description:string;action?:ReactNode}){return <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="mb-1 text-[10px] font-bold uppercase tracking-[.2em] text-[#a4875e]">{eyebrow}</p><h1 className="font-display text-4xl leading-none sm:text-[42px]">{title}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-stone-500">{description}</p></div>{action&&<div className="shrink-0">{action}</div>}</div>}
+export function Feedback({error,success}:{error?:string;success?:string}){if(!error&&!success)return null;return <div role="status" className={`mb-5 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${error?'border-red-200 bg-red-50 text-red-800':'border-emerald-200 bg-emerald-50 text-emerald-800'}`}><CircleAlert size={16}/>{error||success}</div>}
+export function Loading(){return <div className="grid min-h-48 place-items-center text-sm text-stone-400"><span className="flex items-center gap-2"><LoaderCircle className="animate-spin" size={18}/>Loading store data…</span></div>}
+export function Empty({label}:{label:string}){return <div className="grid min-h-52 place-items-center text-center"><div><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#f5f1e9] text-[#a4875e]"><Shirt size={20}/></div><p className="text-sm font-semibold">Nothing here yet</p><p className="mt-1 text-xs text-stone-400">{label}</p></div></div>}
+export function Modal({title,close,children}:{title:string;close:()=>void;children:ReactNode}){return <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#1c1916]/45 p-4 backdrop-blur-[2px]"><section role="dialog" aria-modal="true" className="my-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"><header className="sticky top-0 flex items-center justify-between border-b border-[#eee9df] bg-white px-5 py-4"><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#a4875e]">Sarojini</p><h2 className="mt-1 font-display text-2xl">{title}</h2></div><button onClick={close} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-stone-100"><X size={18}/></button></header><div className="p-5 sm:p-6">{children}</div></section></div>}
+export function Field({label,children}:{label:string;children:ReactNode}){return <label className="block"><span className="admin-label">{label}</span>{children}</label>}
+export function Input(props:React.InputHTMLAttributes<HTMLInputElement>){return <input {...props} className={`admin-input ${props.className||''}`}/>}
+export function Area(props:React.TextareaHTMLAttributes<HTMLTextAreaElement>){return <textarea {...props} className={`admin-input min-h-24 resize-y ${props.className||''}`}/>}
+export function Select(props:React.SelectHTMLAttributes<HTMLSelectElement>){return <select {...props} className={`admin-input ${props.className||''}`}/>}
+export function Table({headers,children}:{headers:string[];children:ReactNode}){return <div className="overflow-x-auto"><table className="admin-table w-full min-w-[700px]"><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{children}</tbody></table></div>}
+export function Pill({value}:{value:string}){const red=['cancelled','failed','hidden'];const green=['delivered','paid','active'];const amber=['pending','placed','confirmed','shipped','new'];const cls=red.includes(value)?'status-red':green.includes(value)?'status-green':amber.includes(value)?'status-amber':'status-gray';return <span className={`status-pill ${cls}`}>{value.replaceAll('_',' ')}</span>}
+export type Product={id:number;name:string;slug:string;category:number;category_name?:string;description:string;tags:string[];is_visible:boolean;variants:Variant[];images:{id:number;image:string;alt_text:string}[]}
+export type Variant={id:number;product:number;size:string;color:string;sku:string;price:string;stock:number;is_active:boolean;effective_price?:string;discount_percent?:number}
+export type Category={id:number;name:string;slug:string;is_active:boolean}
+export type Order={id:number;invoice_number:string;status:string;payment_method:string;payment_status:string;total:string;subtotal:string;discount_total:string;shipping_fee:string;tax_amount:string;created_at:string;shipping_address:Record<string,string>;guest_name:string;guest_phone:string;items:{product_name:string;size:string;color:string;quantity:number;line_total:string}[]}
+
+
+

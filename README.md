@@ -116,7 +116,7 @@ Copy `backend/.env.example` to `backend/.env` for local development. Values are 
 - Use a managed PostgreSQL database; set `DATABASE_URL` and, if needed, `DB_SSLMODE`.
 - Set `DJANGO_DEBUG=false`, a generated `DJANGO_SECRET_KEY`, exact `DJANGO_ALLOWED_HOSTS`, and production storefront origins for CORS/CSRF.
 - Configure HTTPS at the platform/load balancer, a production email provider, and an S3 bucket or compatible object store for media. Keep uploaded media private unless you deliberately expose it through a CDN/bucket policy.
-- Build the frontend with `npm run build` and serve `frontend/dist` through your static host/CDN. Set `VITE_API_BASE_URL` to the public API base before building.
+- Deploy the repository root through Vercel using the included `vercel.json`; it routes the storefront and Django API through one site origin. Set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, and a persistent Postgres `DATABASE_URL` in Vercel, then run migrations. Product media needs persistent object storage.
 - Run `python manage.py migrate` and `python manage.py collectstatic --noinput` during release; run the Django API behind a production WSGI server such as Gunicorn.
 - Schedule `release_expired_orders` and database/media backups. Configure the matching Razorpay Live keys and Live Mode webhook only after test-mode checkout has been verified.
 
